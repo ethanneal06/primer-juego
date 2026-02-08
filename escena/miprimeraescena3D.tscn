@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bx45n12kjnc5"]
+
+[ext_resource type="Material" uid="uid://c8ji8s7xdwa1d" path="res://escena/resource.tres" id="1_jgxau"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmtkv"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ilyip"]
+sky_material = SubResource("ProceduralSkyMaterial_cmtkv")
+
+[sub_resource type="Environment" id="Environment_grwa0"]
+background_mode = 2
+sky = SubResource("Sky_ilyip")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_68mkn"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_felxy"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rwq7t"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4fgy7"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Level1" type="Node3D" unique_id=1583244934]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1829523408]
+environment = SubResource("Environment_grwa0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1648667721]
+transform = Transform3D(0.99254614, -0.05246611, 0.10999748, 0, 0.90258527, 0.43051112, -0.12186935, -0.42730215, 0.8958575, 1, 1, 10)
+light_color = Color(0.85490197, 0.6666667, 0.37254903, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1432731674]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, -0.27150404, 0.26295662, 3.0366051)
+
+[node name="plano" type="MeshInstance3D" parent="." unique_id=526621554]
+transform = Transform3D(2.1052854, 0, 0, 0, 1, 0, 0, 0, 3.7284722, 0, 0, 0)
+material_override = ExtResource("1_jgxau")
+mesh = SubResource("PlaneMesh_68mkn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="plano" unique_id=830796532]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="plano/StaticBody3D" unique_id=1821660749]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_felxy")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1127297656]
+
+[node name="cubo" type="MeshInstance3D" parent="RigidBody3D" unique_id=1168006764]
+transform = Transform3D(0.23837133, 0, 0, 0, 0.28637373, 0, 0, 0, 0.17686982, -0.26387262, 0.49165, 2.2315526)
+mesh = SubResource("BoxMesh_rwq7t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1040297033]
+transform = Transform3D(1.4776137, 0, 0, 0, 1.7751706, 0, 0, 0, 1.0963788, -0.26387262, 0.49165, 2.2315526)
+shape = SubResource("ConcavePolygonShape3D_4fgy7")
